@@ -24,6 +24,8 @@
 {******************************************************************************}
 unit DCPtea;
 
+{$POINTERMATH ON}
+
 interface
 uses
   Classes, Sysutils, DCPcrypt2, DCPconst, DCPblockciphers;
@@ -113,7 +115,7 @@ begin
     raise EDCP_blockcipher.Create('Cipher not initialized');
 
   x:= SwapDWord(pdword(@InData)^);
-  y:= SwapDWord(pdword(longword(@InData)+4)^);
+  y:= SwapDWord(pdword(PByte(@InData)+4)^);
   sum:= 0; a:= KeyData[0]; b:= KeyData[1]; c:= KeyData[2]; d:= KeyData[3];
   for n:= 1 to Rounds do
   begin
@@ -122,7 +124,7 @@ begin
     Inc(y,(x shl 4) + (c xor x) + (sum xor (x shr 5)) + d);
   end;
   pdword(@OutData)^:= SwapDWord(x);
-  pdword(longword(@OutData)+4)^:= SwapDWord(y);
+  pdword(PByte(@OutData)+4)^:= SwapDWord(y);
 end;
 
 procedure TDCP_tea.DecryptECB(const InData; var OutData);
@@ -133,7 +135,7 @@ begin
     raise EDCP_blockcipher.Create('Cipher not initialized');
 
   x:= SwapDWord(pdword(@InData)^);
-  y:= SwapDWord(pdword(longword(@InData)+4)^);
+  y:= SwapDWord(pdword(PByte(@InData)+4)^);
   sum:= Delta shl 5; a:= KeyData[0]; b:= KeyData[1]; c:= KeyData[2]; d:= KeyData[3];
   for n:= 1 to Rounds do
   begin
@@ -142,7 +144,7 @@ begin
     Dec(sum,Delta);
   end;
   pdword(@OutData)^:= SwapDWord(x);
-  pdword(longword(@OutData)+4)^:= SwapDWord(y);
+  pdword(PByte(@OutData)+4)^:= SwapDWord(y);
 end;
 
 end.

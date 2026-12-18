@@ -175,7 +175,7 @@ class function TDCP_haval.SelfTest: boolean;
     begin
       TestHash:= TDCP_haval.Create(nil);
       TestHash.Init;
-      TestHash.UpdateStr('');
+      TestHash.UpdateStr(AnsiString(''));
       TestHash.Final(TestOut);
       Result:= CompareMem(@TestOut,@Test1Out,Sizeof(Test1Out));
       TestHash.Free;
@@ -191,7 +191,7 @@ class function TDCP_haval.SelfTest: boolean;
       begin
         TestHash:= TDCP_haval.Create(nil);
         TestHash.Init;
-        TestHash.UpdateStr('a');
+        TestHash.UpdateStr(AnsiString('a'));
         TestHash.Final(TestOut);
         Result:= CompareMem(@TestOut,@Test1Out,Sizeof(Test1Out));
         TestHash.Free;
@@ -213,7 +213,7 @@ class function TDCP_haval.SelfTest: boolean;
       begin
         TestHash:= TDCP_haval.Create(nil);
         TestHash.Init;
-        TestHash.UpdateStr('HAVAL');
+        TestHash.UpdateStr(AnsiString('HAVAL'));
         TestHash.Final(TestOut);
         Result:= CompareMem(@TestOut,@Test1Out,Sizeof(Test1Out));
         TestHash.Free;
@@ -229,7 +229,7 @@ class function TDCP_haval.SelfTest: boolean;
         begin
           TestHash:= TDCP_haval.Create(nil);
           TestHash.Init;
-          TestHash.UpdateStr('0123456789');
+          TestHash.UpdateStr(AnsiString('0123456789'));
           TestHash.Final(TestOut);
           Result:= CompareMem(@TestOut,@Test1Out,Sizeof(Test1Out));
           TestHash.Free;
@@ -253,11 +253,11 @@ class function TDCP_haval.SelfTest: boolean;
       begin
         TestHash:= TDCP_haval.Create(nil);
         TestHash.Init;
-        TestHash.UpdateStr('abcdefghijklmnopqrstuvwxyz');
+        TestHash.UpdateStr(AnsiString('abcdefghijklmnopqrstuvwxyz'));
         TestHash.Final(TestOut);
         Result:= CompareMem(@TestOut,@Test1Out,Sizeof(Test1Out));
         TestHash.Init;
-        TestHash.UpdateStr('ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789');
+        TestHash.UpdateStr(AnsiString('ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789'));
         TestHash.Final(TestOut);
         Result:= CompareMem(@TestOut,@Test2Out,Sizeof(Test2Out)) and Result;
         TestHash.Free;

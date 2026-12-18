@@ -156,11 +156,11 @@ var
 begin
   TestHash:= TDCP_md4.Create(nil);
   TestHash.Init;
-  TestHash.UpdateStr('abc');
+  TestHash.UpdateStr(AnsiString('abc'));
   TestHash.Final(TestOut);
   Result:= CompareMem(@TestOut,@Test1Out,Sizeof(Test1Out));
   TestHash.Init;
-  TestHash.UpdateStr('abcdefghijklmnopqrstuvwxyz');
+  TestHash.UpdateStr(AnsiString('abcdefghijklmnopqrstuvwxyz'));
   TestHash.Final(TestOut);
   Result:= CompareMem(@TestOut,@Test2Out,Sizeof(Test2Out)) and Result;
   TestHash.Free;

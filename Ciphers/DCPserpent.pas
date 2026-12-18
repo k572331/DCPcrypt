@@ -26,6 +26,8 @@
 {******************************************************************************}
 unit DCPserpent;
 
+{$POINTERMATH ON}
+
 interface
 uses
   Classes, Sysutils, DCPcrypt2, DCPconst, DCPblockciphers;
@@ -176,9 +178,9 @@ begin
     raise EDCP_blockcipher.Create('Cipher not initialized');
 
   a:= PDWord(@InData)^;
-  b:= PDWord(longword(@InData)+4)^;
-  c:= PDWord(longword(@InData)+8)^;
-  d:= PDWord(longword(@InData)+12)^;
+  b:= PDWord(PByte(@InData)+4)^;
+  c:= PDWord(PByte(@InData)+8)^;
+  d:= PDWord(PByte(@InData)+12)^;
 
   i:= 0;
   while i < 32 do
@@ -215,10 +217,10 @@ begin
   end;
   a:= a xor l_key[128]; b:= b xor l_key[128+1]; c:= c xor l_key[128+2]; d:= d xor l_key[128+3];
 
-  PDWord(longword(@OutData)+ 0)^:= a;
-  PDWord(longword(@OutData)+ 4)^:= b;
-  PDWord(longword(@OutData)+ 8)^:= c;
-  PDWord(longword(@OutData)+12)^:= d;
+  PDWord(PByte(@OutData)+ 0)^:= a;
+  PDWord(PByte(@OutData)+ 4)^:= b;
+  PDWord(PByte(@OutData)+ 8)^:= c;
+  PDWord(PByte(@OutData)+12)^:= d;
 end;
 
 procedure TDCP_serpent.DecryptECB(const InData; var OutData);
@@ -231,9 +233,9 @@ begin
     raise EDCP_blockcipher.Create('Cipher not initialized');
 
   a:= PDWord(@InData)^;
-  b:= PDWord(longword(@InData)+4)^;
-  c:= PDWord(longword(@InData)+8)^;
-  d:= PDWord(longword(@InData)+12)^;
+  b:= PDWord(PByte(@InData)+4)^;
+  c:= PDWord(PByte(@InData)+8)^;
+  d:= PDWord(PByte(@InData)+12)^;
 
   i:= 32;
   a:= a xor l_key[4*32]; b:= b xor l_key[4*32+1]; c:= c xor l_key[4*32+2]; d:= d xor l_key[4*32+3]; 
@@ -270,10 +272,10 @@ begin
     Dec(i,8);
   end;
 
-  PDWord(longword(@OutData)+ 0)^:= a;
-  PDWord(longword(@OutData)+ 4)^:= b;
-  PDWord(longword(@OutData)+ 8)^:= c;
-  PDWord(longword(@OutData)+12)^:= d;
+  PDWord(PByte(@OutData)+ 0)^:= a;
+  PDWord(PByte(@OutData)+ 4)^:= b;
+  PDWord(PByte(@OutData)+ 8)^:= c;
+  PDWord(PByte(@OutData)+12)^:= d;
 end;
 
 end.

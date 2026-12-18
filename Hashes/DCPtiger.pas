@@ -228,11 +228,11 @@ var
 begin
   TestHash:= TDCP_tiger.Create(nil);
   TestHash.Init;
-  TestHash.UpdateStr('ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+-');
+  TestHash.UpdateStr(AnsiString('ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+-'));
   TestHash.Final(TestOut);
   Result:= CompareMem(@TestOut,@Test1Out,Sizeof(Test1Out));
   TestHash.Init;
-  TestHash.UpdateStr('Tiger - A Fast New Hash Function, by Ross Anderson and Eli Biham');
+  TestHash.UpdateStr(AnsiString('Tiger - A Fast New Hash Function, by Ross Anderson and Eli Biham'));
   TestHash.Final(TestOut);
   Result:= CompareMem(@TestOut,@Test2Out,Sizeof(Test2Out)) and Result;
   TestHash.Free;

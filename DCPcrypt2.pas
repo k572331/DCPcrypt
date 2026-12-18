@@ -24,6 +24,8 @@
 {******************************************************************************}
 unit DCPcrypt2;
 
+{$POINTERMATH ON}
+
 interface
 uses
   Classes, Sysutils, DCPconst, DCPbase64;
@@ -713,7 +715,7 @@ var
   i: longword;
 begin
   for i:= 1 to Size do
-    Pbyte(longword(@InData1)+i-1)^:= Pbyte(longword(@InData1)+i-1)^ xor Pbyte(longword(@InData2)+i-1)^;
+    Pbyte(PByte(@InData1)+i-1)^:= Pbyte(PByte(@InData1)+i-1)^ xor Pbyte(PByte(@InData2)+i-1)^;
 end;
 
 end.

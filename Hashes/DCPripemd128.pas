@@ -239,11 +239,11 @@ var
 begin
   TestHash:= TDCP_ripemd128.Create(nil);
   TestHash.Init;
-  TestHash.UpdateStr('a');
+  TestHash.UpdateStr(AnsiString('a'));
   TestHash.Final(TestOut);
   Result:= CompareMem(@TestOut,@Test1Out,Sizeof(Test1Out));
   TestHash.Init;
-  TestHash.UpdateStr('abcdefghijklmnopqrstuvwxyz');
+  TestHash.UpdateStr(AnsiString('abcdefghijklmnopqrstuvwxyz'));
   TestHash.Final(TestOut);
   Result:= CompareMem(@TestOut,@Test2Out,Sizeof(Test2Out)) and Result;
   TestHash.Free;
